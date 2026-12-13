@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pen-and-paper sudoku studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style id="printStyle"></style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div>
+          <h1>pen-and-paper sudoku studio</h1>
+          <p class="intro">
+            Generate printable sudoku puzzles as PNG images. Every puzzle has
+            exactly one solution and is sized to fill the page automatically.
+          </p>
+        </div>
+
+        <form id="controls" class="controls">
+          <div class="control-grid">
+            <label>
+              Target
+              <select name="pageSize">
+                <optgroup label="Print">
+                  <option value="a5">A5</option>
+                  <option value="a4" selected>A4</option>
+                  <option value="letter">Letter</option>
+                </optgroup>
+              </select>
+            </label>
+            <label>
+              Difficulty
+              <select name="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              Puzzles per page
+              <select name="perPage">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="4">4</option>
+                <option value="6">6</option>
+              </select>
+            </label>
+            <label>
+              Seed
+              <input type="text" name="seed" placeholder="Random" />
+            </label>
+          </div>
+
+          <label class="control-toggle">
+            <input type="checkbox" name="hideFooter" />
+            Hide footer label
+          </label>
+
+          <p class="hint" id="layoutHint"></p>
+
+          <div class="actions">
+            <div class="action-row">
+              <button type="submit" class="button-primary">Generate sudoku</button>
+              <button type="button" id="toggleSolution" class="button-secondary">Show solution</button>
+            </div>
+            <div class="action-row action-row--secondary">
+              <button type="button" id="downloadPng" class="button-ghost">Download PNG</button>
+              <button type="button" id="printPuzzle" class="button-ghost">Print puzzle</button>
+            </div>
+          </div>
+        </form>
+
+        <dl id="puzzleMeta" class="meta"></dl>
+      </section>
+
+      <section class="board">
+        <div class="board-frame">
+          <div id="puzzleContainer" class="puzzle-container" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="sudoku.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
