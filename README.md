@@ -3,6 +3,8 @@
 A self-contained static app that generates pen-and-paper style sudoku puzzles
 and renders them as printable PNG images.
 
+**Live app:** https://lorenzoferrarajr.github.io/pen-and-paper-sudoku-studio/
+
 ## Features
 
 - Every puzzle has exactly one solution
