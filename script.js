@@ -2,6 +2,7 @@ const defaults = {
   pageSize: "a4",
   difficulty: "medium",
   perPage: 1,
+  orientation: "portrait",
   pageMarginMm: 14,
   exportDpi: 300,
   seed: "",
@@ -14,13 +15,16 @@ const pageSizes = {
   letter: { label: "Letter", widthMm: 215.9, heightMm: 279.4, printName: "Letter" },
 };
 
-// Columns x rows of puzzles on a portrait page.
+// Columns x rows of puzzles for each orientation, plus the orientation
+// suggested when the puzzle count changes (the user can still override it).
 const pageArrangements = {
-  1: { columns: 1, rows: 1 },
-  2: { columns: 1, rows: 2 },
-  4: { columns: 2, rows: 2 },
-  6: { columns: 2, rows: 3 },
+  1: { suggested: "portrait", portrait: { columns: 1, rows: 1 }, landscape: { columns: 1, rows: 1 } },
+  2: { suggested: "landscape", portrait: { columns: 1, rows: 2 }, landscape: { columns: 2, rows: 1 } },
+  4: { suggested: "landscape", portrait: { columns: 2, rows: 2 }, landscape: { columns: 2, rows: 2 } },
+  6: { suggested: "portrait", portrait: { columns: 2, rows: 3 }, landscape: { columns: 3, rows: 2 } },
 };
+
+const orientations = { portrait: "Portrait", landscape: "Landscape" };
 
 const ink = "#1c1813";
 const solutionInk = "#b42318";
@@ -59,6 +63,7 @@ function readParams() {
     pageSize: normalize(form.elements.pageSize.value, pageSizes, defaults.pageSize),
     difficulty: normalize(form.elements.difficulty.value, difficultyProfiles, defaults.difficulty),
     perPage: Number(normalize(form.elements.perPage.value, pageArrangements, String(defaults.perPage))),
+    orientation: normalize(form.elements.orientation.value, orientations, defaults.orientation),
     seed: form.elements.seed.value.trim(),
     hideFooter: form.elements.hideFooter.checked,
   };
@@ -66,7 +71,7 @@ function readParams() {
 
 function applyConfigFromUrl() {
   const search = new URLSearchParams(window.location.search);
-  for (const name of ["pageSize", "difficulty", "perPage", "seed"]) {
+  for (const name of ["pageSize", "difficulty", "perPage", "orientation", "seed"]) {
     const value = search.get(name);
     if (value !== null && form.elements[name]) {
       form.elements[name].value = value;
@@ -75,6 +80,10 @@ function applyConfigFromUrl() {
   if (!form.elements.pageSize.value) form.elements.pageSize.value = defaults.pageSize;
   if (!form.elements.difficulty.value) form.elements.difficulty.value = defaults.difficulty;
   if (!form.elements.perPage.value) form.elements.perPage.value = String(defaults.perPage);
+  if (!search.has("orientation")) {
+    form.elements.orientation.value = pageArrangements[form.elements.perPage.value]?.suggested ?? defaults.orientation;
+  }
+  if (!form.elements.orientation.value) form.elements.orientation.value = defaults.orientation;
 }
 
 function buildConfigUrl(params) {
@@ -83,6 +92,7 @@ function buildConfigUrl(params) {
   url.searchParams.set("pageSize", params.pageSize);
   url.searchParams.set("difficulty", params.difficulty);
   url.searchParams.set("perPage", String(params.perPage));
+  url.searchParams.set("orientation", params.orientation);
   if (params.userProvidedSeed) {
     url.searchParams.set("seed", params.baseSeed);
   }
@@ -90,8 +100,12 @@ function buildConfigUrl(params) {
 }
 
 function deriveLayout(params) {
-  const page = pageSizes[params.pageSize];
-  const arrangement = pageArrangements[params.perPage];
+  const orientation = params.orientation;
+  const arrangement = pageArrangements[params.perPage][orientation];
+  const baseSize = pageSizes[params.pageSize];
+  const page = orientation === "landscape"
+    ? { ...baseSize, widthMm: baseSize.heightMm, heightMm: baseSize.widthMm }
+    : baseSize;
   const dpi = params.exportDpi;
   const px = (mm) => mmToPixels(mm, dpi);
 
@@ -120,8 +134,11 @@ function deriveLayout(params) {
 
   return {
     label: page.label,
-    targetDetails: page.widthMm + " × " + page.heightMm + " mm",
+    targetDetails: orientations[orientation].toLowerCase() + ", " + page.widthMm + " × " + page.heightMm + " mm",
     printName: page.printName,
+    orientation,
+    pageWidthMm: page.widthMm,
+    pageHeightMm: page.heightMm,
     canvasWidth: Math.round(px(page.widthMm)),
     canvasHeight: Math.round(px(page.heightMm)),
     gridSize: px(gridMm),
@@ -305,7 +322,11 @@ function updateMeta(params, derived, puzzles) {
 }
 
 function updatePrintStyle(derived) {
-  printStyle.textContent = "@media print { @page { size: " + derived.printName + " portrait; margin: 0; } }";
+  // Sizing of the printed sheet lives in style.css: it is fitted to whatever
+  // printable area the browser provides, so browsers that ignore the margin
+  // here (Safari) still print a single page.
+  printStyle.textContent =
+    "@media print { @page { size: " + derived.printName + " " + derived.orientation + "; margin: 0; } }";
 }
 
 function render(params) {
@@ -342,13 +363,17 @@ function downloadPng() {
     anchor.href = url;
     anchor.download =
       "sudoku-" + currentParams.difficulty + "-" + currentParams.perPage + "up-" +
-      currentParams.pageSize + "-" + currentParams.baseSeed + solutionLabel + ".png";
+      currentParams.pageSize + "-" + currentParams.orientation + "-" + currentParams.baseSeed + solutionLabel + ".png";
     anchor.click();
     URL.revokeObjectURL(url);
   }, "image/png");
 }
 
-for (const name of ["pageSize", "difficulty", "perPage"]) {
+form.elements.perPage.addEventListener("change", () => {
+  form.elements.orientation.value = pageArrangements[form.elements.perPage.value].suggested;
+});
+
+for (const name of ["pageSize", "difficulty", "perPage", "orientation"]) {
   form.elements[name].addEventListener("change", () => render(readParams()));
 }
 

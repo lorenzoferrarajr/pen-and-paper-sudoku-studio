@@ -11,7 +11,7 @@ and renders them as printable PNG images.
 - Clues are placed with rotational symmetry, like classic printed puzzles
 - Difficulty is graded by a human-style solver, not just by clue count
 - Page mode for A5, A4, or Letter, with grids sized to fill the printable area
-- 1, 2, 4, or 6 puzzles per page
+- 1, 2, 4, or 6 puzzles per page, on portrait or landscape pages
 - Optional seed for reproducible puzzles; the URL keeps your settings
 - Show the solution, download the result as PNG, or print directly from the browser
 - Plain HTML, CSS, and JavaScript, ready for GitHub Pages

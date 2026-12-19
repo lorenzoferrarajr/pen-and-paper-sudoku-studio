@@ -288,25 +288,47 @@ button:hover {
 }
 
 @media print {
-  body {
+  /* Every wrapper fills the printable area, and the canvas scales down to fit
+     it. Browsers that keep their own print margins (Safari ignores
+     "@page { margin: 0 }") then get a slightly smaller sheet instead of a
+     second, blank page. */
+  html,
+  body,
+  .app,
+  .board,
+  .board-frame,
+  .puzzle-container,
+  .puzzle-sheet.page-sheet {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     background: white;
+    aspect-ratio: auto;
   }
 
   .panel {
     display: none;
   }
 
-  .app {
-    display: block;
-    max-width: none;
-    padding: 0;
+  .puzzle-sheet.page-sheet {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    break-inside: avoid;
   }
 
-  .board-frame,
-  .puzzle-sheet {
-    box-shadow: none;
-    border: 0;
-    padding: 0;
-    background: white;
+  .puzzle-sheet canvas {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 100%;
   }
 }

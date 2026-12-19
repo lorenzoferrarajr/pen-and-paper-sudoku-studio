@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <style id="printStyle"></style>
   </head>
   <body>
@@ -34,11 +34,10 @@
               </select>
             </label>
             <label>
-              Difficulty
-              <select name="difficulty">
-                <option value="easy">Easy</option>
-                <option value="medium" selected>Medium</option>
-                <option value="hard">Hard</option>
+              Orientation
+              <select name="orientation">
+                <option value="portrait" selected>Portrait</option>
+                <option value="landscape">Landscape</option>
               </select>
             </label>
           </div>
@@ -54,10 +53,19 @@
               </select>
             </label>
             <label>
-              Seed
-              <input type="text" name="seed" placeholder="Random" />
+              Difficulty
+              <select name="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
             </label>
           </div>
+
+          <label>
+            Seed
+            <input type="text" name="seed" placeholder="Random" />
+          </label>
 
           <label class="control-toggle">
             <input type="checkbox" name="hideFooter" />
@@ -88,7 +96,7 @@
       </section>
     </main>
 
-    <script src="sudoku.js"></script>
-    <script src="script.js"></script>
+    <script src="sudoku.js?v=3"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>
