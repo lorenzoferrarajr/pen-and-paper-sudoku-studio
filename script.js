@@ -312,6 +312,7 @@ function updateMeta(params, derived, puzzles) {
     .join("");
 
   const hints = {
+    veryEasy: "Very easy puzzles have plenty of clues and every step is a cell with only one possible digit.",
     easy: "Easy puzzles can be finished by spotting cells with only one possible digit.",
     medium: "Medium puzzles need scanning rows, columns, and boxes for the one place a digit fits.",
     hard: "Hard puzzles need pencil marks: pairs, pointing, or X-wing. No guessing required.",

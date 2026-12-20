@@ -335,6 +335,17 @@
   // --- Difficulty profiles -------------------------------------------------
 
   const difficultyProfiles = {
+    veryEasy: {
+      label: "Very Easy",
+      techniques: "Naked singles",
+      solverTier: 0,
+      minClues: 44,
+      targetClues: 45,
+      attempts: 4,
+      // Carved with naked singles only, so every step is a cell with one possible digit.
+      qualifies: (p) => p.nakedOnly,
+      score: (p) => -Math.abs(p.clues - 45),
+    },
     easy: {
       label: "Easy",
       techniques: "Singles",

@@ -45,6 +45,7 @@ Open the page, pick a paper size, difficulty, and number of puzzles, then:
 Each puzzle is checked by a solver that only uses techniques a person would use
 with pen and paper:
 
+- `Very Easy`: about 44–45 clues. Every step is a cell with only one possible digit (naked singles), with plenty of givens to start from.
 - `Easy`: about 36 clues. Can be solved by finding cells with only one possible digit (naked singles).
 - `Medium`: about 28–30 clues. Requires scanning a row, column, or box for the one place a digit fits (hidden singles).
 - `Hard`: about 25–28 clues. Cannot be solved with singles alone. Requires pencil-mark techniques such as pointing pairs, naked or hidden pairs, naked triples, or X-wing, but never guessing.
